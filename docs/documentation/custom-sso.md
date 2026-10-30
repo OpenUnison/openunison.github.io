@@ -479,10 +479,6 @@ spec:
   # authorize your machine client
   authChainName: oauth2k8s
   clientId: k8s2ou
-  # a secret is needed, but it's not referenced
-  clientSecret:
-    keyName: K8S_DB_SECRET
-    secretName: orchestra-secrets-source
   codeLastMileKeyName: lastmile-oidc
   codeTokenSkewMilis: 60000
   publicEndpoint: false
@@ -599,10 +595,6 @@ spec:
   redirectURI: []
   signedUserInfo: false
   verifyRedirect: false
-  # needs to be here for configuration reasons, but ignored
-  clientSecret:
-    keyName: OIDC_CLIENT_SECRET
-    secretName: orchestra-secrets-source
 ```
 
 Next, we need to create an STS that will control which actors can perform an exchange for which users (subject) an exchange can be performed for.  These `Trust`s are similar to regular trusts with some additional configuration options:
@@ -646,9 +638,7 @@ spec:
   - "exchange1"
   subjectAzRules:
   - "dn;o=Tremolo"
-  clientSecret:
-    keyName: OIDC_CLIENT_SECRET
-    secretName: orchestra-secrets-source
+  enableClientCredentialsGrant: true
 ```
 
 Once your STS is deployed, you'll need to get the user's `id_token` from the OpenUnison portal's *Kubernetes Tokens* screen and a token for authorization:
