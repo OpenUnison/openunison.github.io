@@ -588,3 +588,14 @@ Synchronizes keypairs from Kubernetes secrets as defined in the `OpenUnison` obj
     # the number of seconds between checks for updated Secrets
     secondsBetweenRuns: "30"
 ```
+
+## InjectOidcToken
+
+Injects an OIDC token into the `Authorization` header.  Creates a similar configuration as OAuth2 proxy.  Paired with [GenerateOIDCTokens](/documentation/reference/authentication-mechanisms/#generateoidctokens) `AuthenticationMechanism`.
+
+```yaml
+- className: com.tremolosecurity.proxy.filters.InjectOidcToken
+  params:
+    # same as the sessionAttributeName from an AuthChain's GenerateOIDCTokens mechanism
+    sessionAttributeName: tremolo.io/headlamp-idtoken
+```
