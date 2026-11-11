@@ -1737,6 +1737,8 @@ spec:
       trustName: "kubernetes"
       # set to true if you don't want to tie the generated oidc token to the web session, 1.0.43+
       doNotTieSession: "true"
+      # 1.0.54 - store the token in a different session variable name
+      # sessionAttributeName: tremolo.io/headlamp-session
     secretParams: []
   level: 1
   root: "dc=domain,dc=com"
