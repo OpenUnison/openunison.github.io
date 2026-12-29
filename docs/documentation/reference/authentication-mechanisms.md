@@ -48,6 +48,7 @@ spec:
       bearerTokenName: oidcBearerToken
       defaultObjectClass: inetOrgPerson
       forceAuthentication: "true"
+      # The hd parameter is only used with google's oidc identity provider and is non standard in oidc
       hd: ""
       issuer: https://login.microsoftonline.com/xxxxxxxxxxxxxxx
       linkToDirectory: "false"
